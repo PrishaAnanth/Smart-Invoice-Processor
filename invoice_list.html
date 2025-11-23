@@ -1,0 +1,310 @@
+<!-- invoice_list.html placeholder -->
+ <!-- INVOICE_LIST.HTML -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice List - Invoice Processing System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 600;
+        }
+        
+        .table-responsive {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .table th {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+        
+        .table td {
+            vertical-align: middle;
+            border-color: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-processed {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .status-pending {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .status-failed {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .anomaly-badge {
+            background: var(--danger-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+        }
+        
+        .filter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+   {% extends "base.html" %}
+{% block content %}
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-file-invoice-dollar me-2"></i>Invoice Processing System
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/upload"><i class="fas fa-upload me-1"></i>Upload</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/invoices"><i class="fas fa-list me-1"></i>Invoices</a></li>
+                
+                <li class="nav-item"><a class="nav-link" href="/analytics"><i class="fas fa-chart-bar me-1"></i>Analytics</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-list me-2"></i>All Invoices</h2>
+        <div class="d-flex gap-2">
+            <a href="/upload" class="btn btn-primary"><i class="fas fa-plus me-1"></i>New Invoice</a>
+            <div class="dropdown">
+    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="fas fa-download me-1"></i>Export
+    </button>
+    <ul class="dropdown-menu" aria-labelledby="exportDropdown">
+        <li><a class="dropdown-item" href="{{ url_for('main.export_invoices', format='csv') }}"><i class="fas fa-file-csv me-2"></i>CSV</a></li>
+        <li><a class="dropdown-item" href="{{ url_for('main.export_invoices', format='excel') }}"><i class="fas fa-file-excel me-2"></i>Excel</a></li>
+    </ul>
+</div>
+
+        </div>
+    </div>
+
+    
+
+    <!-- Invoice Table -->
+{% if invoices.items|length == 0 %}
+    <p class="text-muted">No invoices found.</p>
+{% else %}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Invoice #</th>
+                <th>Vendor</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th> <!-- Removed Anomaly column -->
+            </tr>
+        </thead>
+        <tbody id="invoiceTableBody">
+            {% for invoice in invoices.items %}
+                <tr>
+                    <td>
+                        <strong>{{ invoice.invoice_no }}</strong><br>
+                        <small class="text-muted">
+                            {{ invoice.created_at.strftime('%Y-%m-%d %H:%M') if invoice.created_at else '—' }}
+                        </small>
+                    </td>
+
+                    <td>{{ invoice.vendor }}</td>
+
+                    <td>
+                        {{ invoice.date.strftime('%Y-%m-%d') if invoice.date else '—' }}
+                    </td>
+
+                    <td>
+                        <strong>₹{{ "%.2f"|format(invoice.total | float) }}</strong><br>
+                        {% if invoice.gst %}
+                            <small class="text-muted">GST: {{ invoice.gst }}</small>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if invoice.sap_doc_number %}
+                            <span class="badge bg-success">Processed</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending SAP Sync</span>
+                        {% endif %}
+                    </td>
+
+<td>
+    <div class="d-flex align-items-center gap-2 flex-nowrap">
+        <!-- View Button -->
+        <a href="{{ url_for('main.invoice_details', invoice_id=invoice.id) }}" 
+           class="btn btn-sm btn-primary d-flex align-items-center">
+            <i class="fas fa-eye me-1"></i> View
+        </a>
+
+        <!-- Sync Button -->
+        {% if not invoice.sap_doc_number %}
+        <a href="{{ url_for('main.sync_to_sap', invoice_id=invoice.id) }}" 
+           class="btn btn-sm btn-success d-flex align-items-center">
+            <i class="fas fa-sync me-1"></i> Sync to SAP
+        </a>
+        {% endif %}
+
+        <!-- Delete Button -->
+        <form action="{{ url_for('main.delete_invoice', invoice_id=invoice.id) }}" 
+              method="POST" class="m-0 p-0">
+            <button type="submit" class="btn btn-sm btn-danger d-flex align-items-center">
+                <i class="fas fa-trash-alt me-1"></i> Delete
+            </button>
+        </form>
+    </div>
+</td>
+
+
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+
+<!-- Pagination -->
+<nav aria-label="Invoice pagination">
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if invoices.page == 1 %}disabled{% endif %}">
+            <a class="page-link" href="?page=1"><i class="fas fa-angle-double-left"></i></a>
+        </li>
+        <li class="page-item {% if invoices.page == 1 %}disabled{% endif %}">
+            <a class="page-link" href="?page={{ invoices.page - 1 }}"><i class="fas fa-angle-left"></i></a>
+        </li>
+        {% for page_num in range(1, invoices.pages + 1) %}
+        <li class="page-item {% if page_num == invoices.page %}active{% endif %}">
+            <a class="page-link" href="?page={{ page_num }}">{{ page_num }}</a>
+        </li>
+        {% endfor %}
+        <li class="page-item {% if invoices.page == invoices.pages %}disabled{% endif %}">
+            <a class="page-link" href="?page={{ invoices.page + 1 }}"><i class="fas fa-angle-right"></i></a>
+        </li>
+        <li class="page-item {% if invoices.page == invoices.pages %}disabled{% endif %}">
+            <a class="page-link" href="?page={{ invoices.pages }}"><i class="fas fa-angle-double-right"></i></a>
+        </li>
+    </ul>
+</nav>
+{% endif %}
+
+</div>
+
+<!-- JS for SAP Sync & Filters -->
+<script>
+    function syncToSAP(invoiceId) {
+        if (confirm('Sync this invoice to SAP?')) {
+            fetch(`/api/sap-sync/${invoiceId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert(`✅ Synced to SAP: ${data.sap_doc_number}`);
+                    location.reload();
+                } else {
+                    alert(`❌ SAP Sync Failed: ${data.error}`);
+                }
+            })
+            .catch(err => alert(`🚫 Network Error: ${err.message}`));
+        }
+    }
+
+    function clearFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('statusFilter').value = '';
+        document.getElementById('dateFrom').value = '';
+        document.getElementById('dateTo').value = '';
+        document.getElementById('anomalyFilter').value = '';
+        filterTable();
+    }
+
+    function filterTable() {
+        console.log("🔎 Implement server-side filter logic here.");
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('searchInput')?.addEventListener('input', filterTable);
+        document.getElementById('statusFilter')?.addEventListener('change', filterTable);
+        document.getElementById('dateFrom')?.addEventListener('change', filterTable);
+        document.getElementById('dateTo')?.addEventListener('change', filterTable);
+        document.getElementById('anomalyFilter')?.addEventListener('change', filterTable);
+    });
+</script>
+
+{% endblock %}
+
+
+
+</body>
+</html>

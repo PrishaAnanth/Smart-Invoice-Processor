@@ -1,0 +1,389 @@
+<!-- invoice_details.html placeholder -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Details - Invoice Processing System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 600;
+        }
+        
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .status-processed {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .status-pending {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .status-failed {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .anomaly-alert {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .info-value {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .amount-highlight {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--success-color);
+        }
+        
+        .confidence-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--danger-color) 0%, var(--warning-color) 50%, var(--success-color) 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-file-invoice-dollar me-2"></i>
+                Invoice Processing System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/upload"><i class="fas fa-upload me-1"></i>Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/invoices"><i class="fas fa-list me-1"></i>Invoices</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="/analytics"><i class="fas fa-chart-bar me-1"></i>Analytics</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2><i class="fas fa-file-invoice me-2"></i>Invoice Details</h2>
+            <p class="text-muted">Invoice #{{ invoice.invoice_no }}</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/invoices" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i>Back to List
+            </a>
+       
+
+{% if not invoice.sap_doc_number %}
+    <td>
+        <button class="btn btn-success sync-sap-btn"
+                data-id="{{ invoice.id }}"
+                data-invoice_no="{{ invoice.invoice_no }}"
+                data-vendor="{{ invoice.vendor }}"
+                data-date="{{ invoice.date }}"
+
+                data-gst="{{ invoice.gst }}"
+                data-total="{{ invoice.total }}">
+            <i class="fas fa-sync me-1"></i>Sync to SAP
+        </button>
+    </td>
+{% else %}
+    <td>
+        <span class="text-success fw-bold">✔ Synced</span>
+    </td>
+{% endif %}
+
+
+
+
+        </div>
+    </div>
+
+    {% if invoice.is_anomaly %}
+    <div class="anomaly-alert">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+            <div>
+                <h5 class="mb-1">Anomaly Detected</h5>
+                <p class="mb-0">This invoice has been flagged as potentially anomalous. Please review carefully.</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="info-card">
+    <h5 class="mb-3"><i class="fas fa-info-circle me-2"></i>Invoice Information</h5>
+
+    <div class="info-item">
+        <span class="info-label">Invoice Number:</span>
+        <span class="info-value">{{ invoice.invoice_no }}</span>
+    </div>
+
+    <div class="info-item">
+        <span class="info-label">Vendor Name:</span>
+        <span class="info-value">{{ invoice.vendor }}</span>
+    </div>
+
+    <div class="info-item">
+    <span class="info-label">Invoice Date:</span>
+    <span class="info-value">
+        {% if invoice.date and invoice.date.__class__.__name__ == 'datetime' %}
+            {{ invoice.date.strftime('%d-%b-%Y') }}
+        {% elif invoice.date %}
+            {{ invoice.date }}
+        {% else %}
+            Not specified
+        {% endif %}
+    </span>
+</div>
+
+</div>
+
+<div class="info-item">
+    <span class="info-label">Processing Status:</span>
+    <span class="info-value">
+        {% if invoice.sap_doc_number %}
+            <span id="processing-status" class="status-badge status-processed">Processed</span>
+        {% else %}
+            <span id="processing-status" class="status-badge status-pending">Pending SAP Sync</span>
+        {% endif %}
+    </span>
+</div>
+
+                {% if invoice.sap_doc_number %}
+                <div class="info-item">
+                    <span class="info-label">SAP Document:</span>
+                    <span class="info-value"><code>{{ invoice.sap_doc_number }}</code></span>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="info-card">
+                <h5 class="mb-3"><i class="fas fa-dollar-sign me-2"></i>Financial Details</h5>
+
+                <div class="info-item">
+                    <span class="info-label">GST:</span>
+                    <span class="info-value">{{ invoice.gst }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Total Amount:</span>
+                    <span class="info-value amount-highlight">₹{{ invoice.total }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+
+    <div class="card shadow-sm mb-4">
+    
+    
+</div>
+
+</div>
+
+
+
+</div>
+
+            <div class="info-card">
+                <h5 class="mb-3"><i class="fas fa-tools me-2"></i>Quick Actions</h5>
+                <div class="d-grid gap-2">
+                    {% if not invoice.sap_doc_number %}
+                    <button class="btn btn-success" onclick="syncToSAP({{ invoice.id }})">
+                        <i class="fas fa-sync me-2"></i>Sync to SAP
+                    </button>
+                    {% endif %}
+
+                    {% if invoice.file_path %}
+    <a href="{{ url_for('main.view_file', filename=invoice.file_path) }}" target="_blank" class="btn btn-info">
+        <i class="fas fa-eye me-2"></i>View Original File
+    </a>
+{% else %}
+    <button class="btn btn-secondary" disabled>
+        <i class="fas fa-eye-slash me-2"></i>No File Available
+    </button>
+{% endif %}
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.sync-sap-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const invoiceId = this.dataset.id;
+                const syncButton = this;
+
+                Swal.fire({
+                    title: 'Syncing to SAP...',
+                    text: 'Please wait while the invoice is being synced.',
+                    allowOutsideClick: false,
+                    didOpen: () => Swal.showLoading()
+                });
+
+                fetch('/sync_to_sap', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ invoice_id: invoiceId })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Sync Successful!',
+                            text: `SAP successfully received the invoice.\nDocument Number: ${data.sap_doc_number}`
+                        });
+
+                        // ✅ Update status on invoice details page
+                        const statusLabel = document.getElementById('processing-status');
+                        if (statusLabel) {
+                            statusLabel.textContent = 'Processed';
+                            statusLabel.classList.remove('status-pending');
+                            statusLabel.classList.add('status-processed');
+                        }
+
+                        // ✅ Update status in invoice list page (if applicable)
+                        const statusCell = document.getElementById(`status-${invoiceId}`);
+                        if (statusCell) {
+                            statusCell.textContent = 'Processed';
+                            statusCell.classList.remove('text-warning');
+                            statusCell.classList.add('text-success', 'fw-bold');
+                        }
+
+                        // ✅ Disable or remove Sync button
+                        syncButton.remove(); // or use: syncButton.disabled = true;
+
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Sync Failed',
+                            text: data.message || 'An unknown error occurred.'
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Connection Error',
+                        text: 'Could not connect to SAP integration service.'
+                    });
+                });
+            });
+        });
+    });
+</script>
+
+
+
+
+
+
+</body>
+</html>

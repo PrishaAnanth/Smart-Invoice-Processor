@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice List - Invoice Processing System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --success-color: #27ae60;
+        --warning-color: #f39c12;
+        --danger-color: #e74c3c;
+    }
+
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+    }
+
+    h3 {
+        font-weight: 600;
+        color: var(--secondary-color);
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+
+    .plot-card {
+        background-color: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .plot-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .plotly-graph-div {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border: none;
+        border-radius: 10px;
+        padding: 12px 25px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        .plot-card {
+            padding: 15px;
+        }
+    }
+</style>
+</head>
+<body>
+  <!-- Navigation -->
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-file-invoice-dollar me-2"></i>Invoice Processing System
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/upload"><i class="fas fa-upload me-1"></i>Upload</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/invoices"><i class="fas fa-list me-1"></i>Invoices</a></li>
+               
+                <li class="nav-item"><a class="nav-link" href="/analytics"><i class="fas fa-chart-bar me-1"></i>Analytics</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<h2>Multivariate Analytics</h2>
+
+<div class="plot-card">
+    <h3>Clustering of Invoices</h3>
+    <div class="plot-container">
+        {{ cluster_div | safe }}
+    </div>
+</div>
+
+<div class="plot-card">
+    <h3>Anomaly Detection PCA View</h3>
+    <div class="plot-container">
+        {{ anomaly_div | safe }}
+    </div>
+</div>
+{% endblock %}
+</body>
+</html>

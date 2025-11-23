@@ -1,0 +1,122 @@
+{
+    "invoice1.PDF": {
+        "INVOICE_NO": "004",
+        "DATE": "18-Apr-25",
+        "VENDOR": "Chandu Creations",
+        "GST": "5%",
+        "TOTAL": "470358.00"
+    },
+    "invoice2.pdf": {
+        "INVOICE_NO": "BNS 0010 25-26",
+        "DATE": "18-Apr-25",
+        "VENDOR": "BNS SILK FABRICS",
+        "GST": "5%",
+        "TOTAL": "477500.00"
+    },
+    "invoice3.pdf": {
+        "INVOICE_NO": "DOM-016/2025-26",
+        "DATE": "28-05-2025",
+        "VENDOR": "J K FABRICS(BANGLORE) PVT LTD",
+        "GST": "5%",
+        "TOTAL": "402144.00"
+    },
+    "invoice4.pdf": {
+        "INVOICE_NO": "009",
+        "DATE": "9-May-25",
+        "VENDOR": "Chandu Creations",
+        "GST": "5%",
+        "TOTAL": "268642.50"
+    },
+    "invoice5.pdf": {
+        "INVOICE_NO": "014",
+        "DATE": "9-May-25",
+        "VENDOR": "Divya Silk",
+        "GST": "5%",
+        "TOTAL": "77962.50"
+    },
+    "invoice6.pdf": {
+        "INVOICE_NO": "010",
+        "DATE": "9-May-25",
+        "VENDOR": "Chandu Creations",
+        "GST": "5%",
+        "TOTAL": "99999999"
+        
+    },
+    "invoice7.pdf": {
+        "INVOICE_NO": "BNS0069/25-26",
+        "DATE": "13-Jun-25",
+        "VENDOR": "BNS SILK FABRICS",
+        "GST": "5%",
+        "TOTAL": "69361"
+    },
+    "invoice8.pdf": {
+        "INVOICE_NO": "105/24-25",
+        "DATE": "30/11/2024",
+        "VENDOR": "SRI VASUDEV FABRICS",
+        "GST": "5%",
+        "TOTAL": "835144.00"
+    },
+    "invoice9.pdf": {
+        "INVOICE_NO": "BNS 00341 24-25",
+        "DATE": "14-Feb-25",
+        "VENDOR": "BNS SILK FABRICS",
+        "GST": "5%",
+        "TOTAL": "355914.00"
+    },
+    "invoice10.pdf": {
+        "INVOICE_NO": "278",
+        "DATE": "20-03-25",
+        "VENDOR": "Chandu Creations",
+        "GST": "5%",
+        "TOTAL": "310674"
+    },
+    "invoice11.pdf": {
+        "INVOICE_NO": "114",
+        "DATE": "20-03-25",
+        "VENDOR": "Divya Silk",
+        "GST": "5%",
+        "TOTAL": "129937.00"
+    },
+    "invoice12.pdf": {
+        "INVOICE_NO": "001",
+        "DATE": "3-Apr-25",
+        "VENDOR": "Chandu Creations",
+        "GST": "5%",
+        "TOTAL": "396176.00"
+    },
+    "invoice13.pdf": {
+        "INVOICE_NO": "511",
+        "DATE": "09-10-2024",
+        "VENDOR": "Madhusudhan Silk Fabrics",
+        "GST": "5%",
+        "TOTAL": "805059.00"
+    },
+    "invoice14.pdf": {
+        "INVOICE_NO": "581",
+        "DATE": "29-04-2025",
+        "VENDOR": "Madhusudhan Silk Fabrics",
+        "GST": "5%",
+        "TOTAL": "503065.50"
+    },
+    "invoice15.pdf": {
+        "INVOICE_NO": "572",
+        "DATE": "02-09-2025",
+        "VENDOR": "Madhusudhan Silk Fabrics",
+        "GST": "5%",
+        "TOTAL": "546620.00"
+    },
+    "invoice16.pdf": {
+        "INVOICE_NO": "524",
+        "DATE": "03-12-2024",
+        "VENDOR": "Madhusudhan Silk Fabrics",
+        "GST": "5%",
+        "TOTAL": "223122.00"
+    },
+    "invoice17.pdf": {
+        "INVOICE_NO": "577",
+        "DATE": "24-04-2025",
+        "VENDOR": "Madhusudhan Silk Fabrics",
+        "GST": "5%",
+        "TOTAL": "306555.00"
+    }
+}
